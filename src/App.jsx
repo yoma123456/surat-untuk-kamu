@@ -5,6 +5,7 @@ import { content } from './data/content';
 import IntroEnvelope from './components/IntroEnvelope';
 import MusicToggle from './components/MusicToggle';
 import ReasonsSection from './components/ReasonsSection';
+import MemoryGallery from './components/MemoryGallery';
 import MiniQuiz from './components/MiniQuiz';
 import ConfessionSection from './components/ConfessionSection';
 
@@ -67,8 +68,13 @@ export default function App() {
                 transition={{ delay: 0.25, duration: 0.65 }}
                 className="font-serif-display text-3xl leading-[1.28] font-semibold tracking-tight text-[#3A2D2E] sm:text-5xl"
               >
-                {content.hero.title}{' '}
-                <span className="text-[#C96F7C] italic">{content.hero.highlight}</span>
+                {content.hero.title}
+                {content.hero.highlight && (
+                  <>
+                    {' '}
+                    <span className="text-[#C96F7C] italic">{content.hero.highlight}</span>
+                  </>
+                )}
               </motion.h1>
 
               <motion.div
@@ -103,6 +109,10 @@ export default function App() {
             <div className="mx-auto h-px w-24 bg-[#EBD6DA]" />
 
             <ReasonsSection reasons={content.reasons} />
+
+            <div className="mx-auto h-px w-24 bg-[#EBD6DA]" />
+
+            <MemoryGallery gallery={content.gallery} />
 
             <div className="mx-auto h-px w-24 bg-[#EBD6DA]" />
 
