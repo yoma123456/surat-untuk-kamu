@@ -65,7 +65,7 @@ export default function ConfessionSection({
   const currentNoText = confession.noButtonSteps[noStep];
 
   return (
-    <section className="mx-auto max-w-2xl px-5 pt-14 pb-24 sm:px-8 sm:pt-18 sm:pb-28">
+    <section className="mx-auto max-w-2xl px-6 pt-12 pb-24 sm:px-8 sm:pt-18 sm:pb-28">
       <motion.div
         className="relative overflow-hidden rounded-3xl border border-[#EED9DC] bg-white/95 p-7 shadow-[0_20px_50px_-24px_rgba(58,45,46,0.22)] sm:p-11"
         initial={{ opacity: 0, y: 24 }}

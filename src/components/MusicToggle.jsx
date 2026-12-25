@@ -168,16 +168,16 @@ export default function MusicToggle({ music, audioContextRef, autoPlayTrigger })
         whileTap={{ scale: 0.94 }}
         aria-label={isPlaying ? 'Jeda musik' : 'Putar musik'}
         title={isPlaying ? 'Jeda musik' : 'Putar musik'}
-        className="flex cursor-pointer items-center gap-2 rounded-full border border-[#EED9DC] bg-white/90 px-3.5 py-2.5 text-[#3A2D2E] shadow-[0_8px_24px_-8px_rgba(58,45,46,0.2)] backdrop-blur transition-colors hover:bg-[#FBF0F2]"
+        className="flex cursor-pointer items-center gap-2 rounded-full border border-[#EED9DC] bg-white/90 p-2 text-[#3A2D2E] shadow-[0_8px_24px_-8px_rgba(58,45,46,0.2)] backdrop-blur transition-colors hover:bg-[#FBF0F2] sm:px-3.5 sm:py-2.5"
       >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F6E2E5] text-[#C96F7C]">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F6E2E5] text-[#C96F7C] sm:h-6 sm:w-6">
           {isPlaying ? (
             <Pause className="h-3.5 w-3.5" />
           ) : (
             <Play className="ml-0.5 h-3.5 w-3.5" />
           )}
         </span>
-        <span className="pr-1 text-xs font-medium text-[#6C5B5C]">
+        <span className="hidden pr-1 text-xs font-medium text-[#6C5B5C] sm:inline">
           {isPlaying ? 'Jeda' : 'Putar'}
         </span>
       </motion.button>

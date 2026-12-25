@@ -23,7 +23,7 @@ export default function MiniQuiz({ quiz }) {
   };
 
   return (
-    <section className="mx-auto max-w-2xl px-5 py-16 sm:px-8 sm:py-20">
+    <section className="mx-auto max-w-2xl px-6 py-14 sm:px-8 sm:py-20">
       <motion.div
         className="mb-8 text-center"
         initial={{ opacity: 0, y: 18 }}

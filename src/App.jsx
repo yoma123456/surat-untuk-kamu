@@ -51,7 +51,7 @@ export default function App() {
             className="relative"
           >
             {/* Hero / Pengantar hangat */}
-            <header className="mx-auto flex min-h-[82vh] max-w-2xl flex-col items-center justify-center px-5 py-20 text-center sm:px-8">
+            <header className="mx-auto flex min-h-[82svh] max-w-2xl flex-col items-center justify-center px-6 py-16 text-center sm:px-8 sm:py-20">
               <motion.span
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
