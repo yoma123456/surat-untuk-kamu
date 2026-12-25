@@ -2,35 +2,22 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Pause, Play } from 'lucide-react';
 
-// Melodi romantis lembut (gaya music box / soft piano) dengan Web Audio API
-const MELODY_NOTES = [
-  { freq: 523.25, dur: 0.65 }, // C5
-  { freq: 659.25, dur: 0.65 }, // E5
-  { freq: 783.99, dur: 1.05 }, // G5
-  { freq: 659.25, dur: 0.55 }, // E5
-  { freq: 587.33, dur: 0.95 }, // D5
-  { freq: 0, dur: 0.3 },
-
-  { freq: 440.0, dur: 0.65 },  // A4
-  { freq: 523.25, dur: 0.65 }, // C5
-  { freq: 659.25, dur: 1.05 }, // E5
-  { freq: 523.25, dur: 0.55 }, // C5
-  { freq: 493.88, dur: 0.95 }, // B4
-  { freq: 0, dur: 0.3 },
-
-  { freq: 587.33, dur: 0.65 }, // D5
-  { freq: 659.25, dur: 0.65 }, // E5
-  { freq: 698.46, dur: 1.05 }, // F5
-  { freq: 659.25, dur: 0.55 }, // E5
-  { freq: 587.33, dur: 0.75 }, // D5
-  { freq: 523.25, dur: 1.15 }, // C5
-  { freq: 0, dur: 0.65 },
+// Melodi & akor warm soft piano yang tenang dan nyaman di telinga (oktaf hangat + low-pass filter)
+const CHORDS = [
+  // Cmaj7
+  { notes: [261.63, 329.63, 392.0, 493.88], dur: 2.8 },
+  // Am7
+  { notes: [220.0, 261.63, 329.63, 392.0], dur: 2.8 },
+  // Fmaj7
+  { notes: [174.61, 220.0, 261.63, 329.63], dur: 2.8 },
+  // G6
+  { notes: [196.0, 246.94, 293.66, 329.63], dur: 2.8 },
 ];
 
 export default function MusicToggle({ music, audioContextRef, autoPlayTrigger }) {
   const audioRef = useRef(null);
   const timerRef = useRef(null);
-  const noteIdxRef = useRef(0);
+  const chordIdxRef = useRef(0);
   const isSynthPlayingRef = useRef(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
@@ -57,45 +44,50 @@ export default function MusicToggle({ music, audioContextRef, autoPlayTrigger })
     }
   };
 
-  const playNextNote = () => {
+  const playNextChord = () => {
     if (!isSynthPlayingRef.current) return;
     const ctx = ensureAudioContext();
     if (!ctx) return;
 
-    const note = MELODY_NOTES[noteIdxRef.current];
-    noteIdxRef.current = (noteIdxRef.current + 1) % MELODY_NOTES.length;
+    const chord = CHORDS[chordIdxRef.current];
+    chordIdxRef.current = (chordIdxRef.current + 1) % CHORDS.length;
+    const now = ctx.currentTime;
 
-    if (note.freq > 0) {
-      const now = ctx.currentTime;
+    // Low-pass filter agar suara bulat, hangat, dan tidak melengking
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(850, now);
+    filter.Q.setValueAtTime(0.7, now);
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.0001, now);
+    masterGain.gain.exponentialRampToValueAtTime(0.18, now + 0.45);
+    masterGain.gain.exponentialRampToValueAtTime(0.0001, now + chord.dur + 1.4);
+
+    filter.connect(masterGain);
+    masterGain.connect(ctx.destination);
+
+    // Mainkan nada akor sedikit bertahap (arpeggio lembut)
+    chord.notes.forEach((freq, idx) => {
+      const startTime = now + idx * 0.28;
       const osc = ctx.createOscillator();
-      const oscSoft = ctx.createOscillator();
-      const gain = ctx.createGain();
-      const softGain = ctx.createGain();
+      const noteGain = ctx.createGain();
 
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(note.freq, now);
+      osc.frequency.setValueAtTime(freq, startTime);
 
-      oscSoft.type = 'triangle';
-      oscSoft.frequency.setValueAtTime(note.freq * 2, now);
-      softGain.gain.setValueAtTime(0.08, now);
+      noteGain.gain.setValueAtTime(0.0001, startTime);
+      noteGain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.42 : 0.28, startTime + 0.14);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + chord.dur + 0.9);
 
-      // Volume hangat & jelas terdengar
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.22, now + 0.05);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + note.dur + 0.85);
+      osc.connect(noteGain);
+      noteGain.connect(filter);
 
-      osc.connect(gain);
-      oscSoft.connect(softGain);
-      softGain.connect(gain);
-      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + chord.dur + 1.2);
+    });
 
-      osc.start(now);
-      oscSoft.start(now);
-      osc.stop(now + note.dur + 0.95);
-      oscSoft.stop(now + note.dur + 0.95);
-    }
-
-    timerRef.current = setTimeout(playNextNote, note.dur * 1000);
+    timerRef.current = setTimeout(playNextChord, chord.dur * 1000);
   };
 
   const startSynth = () => {
@@ -104,7 +96,7 @@ export default function MusicToggle({ music, audioContextRef, autoPlayTrigger })
 
     if (!isSynthPlayingRef.current) {
       isSynthPlayingRef.current = true;
-      playNextNote();
+      playNextChord();
       setIsPlaying(true);
     }
   };
