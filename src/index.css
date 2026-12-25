@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF8F3;
+  --color-cream-dark: #F7ECE4;
+  --color-rose: #C96F7C;
+  --color-rose-dark: #B25B68;
+  --color-blush: #F6E2E5;
+  --color-blush-soft: #FBF0F2;
+  --color-ink: #3A2D2E;
+  --color-ink-soft: #6C5B5C;
+  --color-ink-muted: #937F81;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(246, 226, 229, 0.55) 0%, transparent 42%),
+      radial-gradient(circle at 88% 35%, rgba(246, 226, 229, 0.4) 0%, transparent 38%),
+      radial-gradient(circle at 20% 85%, rgba(247, 236, 228, 0.7) 0%, transparent 45%);
+    background-attachment: fixed;
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+/* Efek perspektif halus untuk kartu flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Tekstur kertas polaroid halus */
+.polaroid-card {
+  background: #FFFFFF;
+  box-shadow:
+    0 12px 28px -12px rgba(58, 45, 46, 0.14),
+    0 2px 6px rgba(58, 45, 46, 0.05);
+}
