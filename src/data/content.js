@@ -19,12 +19,12 @@ const getMusicSrc = () => audioModules['../assets/music.mp3'] || null;
 
 export const content = {
   // Identitas pengirim & penerima
-  senderName: 'Yoma',
+  senderName: 'Satya',
   nickname: 'Kamu',
 
   // Konfigurasi WhatsApp (format internasional tanpa + atau spasi)
   whatsappNumber: '6287824058004',
-  whatsappMessage: 'Hai Yoma, aku sudah baca suratnya sampai habis... dan iya, aku mau kok.',
+  whatsappMessage: 'Hai Satya, aku sudah baca suratnya sampai habis... dan iya, aku mau kok.',
 
   // Konfigurasi musik latar opsional (taruh file di src/assets/music.mp3)
   music: {
@@ -35,8 +35,8 @@ export const content = {
 
   // Layar pembuka (amplop interaktif)
   intro: {
-    eyebrow: 'Ada surat kecil dari Yoma',
-    title: 'Ada surat kecil dari Yoma',
+    eyebrow: 'Ada surat kecil dari Satya',
+    title: 'Ada surat kecil dari Satya',
     subtitle:
       'Halo, kamu. Mungkin ini agak random dan beda dari biasanya, tapi luangin waktu sebentar buat buka surat ini ya.',
     buttonText: 'Buka Surat Ini',
@@ -44,7 +44,7 @@ export const content = {
 
   // Bagian pembuka utama setelah amplop dibuka
   hero: {
-    tag: 'Catatan kecil — Dari Yoma',
+    tag: 'Catatan kecil — Dari Satya',
     title: 'Belum Pernah Ketemu, Tapi Sudah Senyaman Ini',
     highlight: '',
     paragraphs: [

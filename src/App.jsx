@@ -5,7 +5,6 @@ import { content } from './data/content';
 import IntroEnvelope from './components/IntroEnvelope';
 import MusicToggle from './components/MusicToggle';
 import ReasonsSection from './components/ReasonsSection';
-import MemoryGallery from './components/MemoryGallery';
 import MiniQuiz from './components/MiniQuiz';
 import ConfessionSection from './components/ConfessionSection';
 
@@ -109,10 +108,6 @@ export default function App() {
             <div className="mx-auto h-px w-24 bg-[#EBD6DA]" />
 
             <ReasonsSection reasons={content.reasons} />
-
-            <div className="mx-auto h-px w-24 bg-[#EBD6DA]" />
-
-            <MemoryGallery gallery={content.gallery} />
 
             <div className="mx-auto h-px w-24 bg-[#EBD6DA]" />
 
