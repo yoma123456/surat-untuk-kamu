@@ -53,15 +53,15 @@ export default function MusicToggle({ music, audioContextRef, autoPlayTrigger })
     chordIdxRef.current = (chordIdxRef.current + 1) % CHORDS.length;
     const now = ctx.currentTime;
 
-    // Low-pass filter agar suara bulat, hangat, dan tidak melengking
+    // Low-pass filter agar suara tetap hangat tapi cukup jelas di speaker HP
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(850, now);
-    filter.Q.setValueAtTime(0.7, now);
+    filter.frequency.setValueAtTime(1800, now);
+    filter.Q.setValueAtTime(0.6, now);
 
     const masterGain = ctx.createGain();
     masterGain.gain.setValueAtTime(0.0001, now);
-    masterGain.gain.exponentialRampToValueAtTime(0.18, now + 0.45);
+    masterGain.gain.exponentialRampToValueAtTime(0.48, now + 0.35);
     masterGain.gain.exponentialRampToValueAtTime(0.0001, now + chord.dur + 1.4);
 
     filter.connect(masterGain);
@@ -71,20 +71,30 @@ export default function MusicToggle({ music, audioContextRef, autoPlayTrigger })
     chord.notes.forEach((freq, idx) => {
       const startTime = now + idx * 0.28;
       const osc = ctx.createOscillator();
+      const oscBody = ctx.createOscillator();
       const noteGain = ctx.createGain();
+      const bodyGain = ctx.createGain();
 
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, startTime);
 
+      oscBody.type = 'triangle';
+      oscBody.frequency.setValueAtTime(freq, startTime);
+      bodyGain.gain.setValueAtTime(0.22, startTime);
+
       noteGain.gain.setValueAtTime(0.0001, startTime);
-      noteGain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.42 : 0.28, startTime + 0.14);
+      noteGain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.52 : 0.36, startTime + 0.12);
       noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + chord.dur + 0.9);
 
       osc.connect(noteGain);
+      oscBody.connect(bodyGain);
+      bodyGain.connect(noteGain);
       noteGain.connect(filter);
 
       osc.start(startTime);
+      oscBody.start(startTime);
       osc.stop(startTime + chord.dur + 1.2);
+      oscBody.stop(startTime + chord.dur + 1.2);
     });
 
     timerRef.current = setTimeout(playNextChord, chord.dur * 1000);
