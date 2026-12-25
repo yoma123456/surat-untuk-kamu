@@ -23,7 +23,7 @@ export const content = {
   nickname: 'Kamu', // Ganti dengan nama panggilan kesayanganmu
 
   // Konfigurasi WhatsApp (format internasional tanpa + atau spasi)
-  whatsappNumber: '6281234567890',
+  whatsappNumber: '6287824058004',
   whatsappMessage:
     'Hai Yoma, aku sudah baca suratnya. Aku mau banget kok, kita jalanin bareng ya!',
 
