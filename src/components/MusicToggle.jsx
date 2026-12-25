@@ -168,7 +168,7 @@ export default function MusicToggle({ music, audioContextRef, autoPlayTrigger })
         whileTap={{ scale: 0.94 }}
         aria-label={isPlaying ? 'Jeda musik' : 'Putar musik'}
         title={isPlaying ? 'Jeda musik' : 'Putar musik'}
-        className="flex cursor-pointer items-center gap-2 rounded-full border border-[#EED9DC] bg-white/90 p-2 text-[#3A2D2E] shadow-[0_8px_24px_-8px_rgba(58,45,46,0.2)] backdrop-blur transition-colors hover:bg-[#FBF0F2] sm:px-3.5 sm:py-2.5"
+        className="flex cursor-pointer items-center gap-2 rounded-full border border-[#EED9DC] bg-white/95 p-2 text-[#3A2D2E] shadow-[0_8px_20px_-8px_rgba(58,45,46,0.18)] transition-colors hover:bg-[#FBF0F2] sm:px-3.5 sm:py-2.5"
       >
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F6E2E5] text-[#C96F7C] sm:h-6 sm:w-6">
           {isPlaying ? (
