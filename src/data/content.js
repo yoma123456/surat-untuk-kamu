@@ -19,13 +19,13 @@ const getMusicSrc = () => audioModules['../assets/music.mp3'] || null;
 
 export const content = {
   // Identitas pengirim & penerima
-  senderName: 'Yoma',
+  senderName: 'Satya',
   nickname: 'Kamu', // Ganti dengan nama panggilan kesayanganmu
 
   // Konfigurasi WhatsApp (format internasional tanpa + atau spasi)
   whatsappNumber: '6287824058004',
   whatsappMessage:
-    'Hai Yoma, aku sudah baca suratnya. Aku mau banget kok, kita jalanin bareng ya!',
+    'Hai Satya, aku sudah baca suratnya. Aku mau banget kok, kita jalanin bareng ya!',
 
   // Konfigurasi musik latar opsional (taruh file di src/assets/music.mp3)
   music: {
@@ -37,7 +37,7 @@ export const content = {
   // Layar pembuka (amplop interaktif)
   intro: {
     eyebrow: 'Ada satu surat kecil',
-    title: 'Untuk Kamu, dari Yoma',
+    title: 'Untuk Kamu, dari Satya',
     subtitle: 'Dibaca pelan-pelan ya, nggak perlu buru-buru.',
     buttonText: 'Buka Surat Ini',
   },
@@ -134,7 +134,7 @@ export const content = {
         question: 'Menurutmu, siapa yang paling sering senyum-senyum sendiri pas baca chat?',
         options: [
           {
-            label: 'Pasti Yoma dong',
+            label: 'Pasti Satya dong',
             response: 'Ketahuan ya… iya deh aku ngaku, abisnya chat dari kamu selalu berhasil bikin senyum.',
           },
           {
