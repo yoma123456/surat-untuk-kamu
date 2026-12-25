@@ -20,7 +20,7 @@ const getMusicSrc = () => audioModules['../assets/music.mp3'] || null;
 export const content = {
   // Identitas pengirim & penerima
   senderName: 'Satya',
-  nickname: 'Kamu',
+  nickname: 'Alifa Zahra Putri',
 
   // Konfigurasi WhatsApp (format internasional tanpa + atau spasi)
   whatsappNumber: '6287824058004',
@@ -36,9 +36,9 @@ export const content = {
   // Layar pembuka (amplop interaktif)
   intro: {
     eyebrow: 'Ada surat kecil dari Satya',
-    title: 'Ada surat kecil dari Satya',
+    title: 'Untuk Alifa Zahra Putri',
     subtitle:
-      'Halo, kamu. Mungkin ini agak random dan beda dari biasanya, tapi luangin waktu sebentar buat buka surat ini ya.',
+      'Halo, Alifa. Mungkin ini agak random dan beda dari biasanya, tapi luangin waktu sebentar buat buka surat ini ya.',
     buttonText: 'Buka Surat Ini',
   },
 
